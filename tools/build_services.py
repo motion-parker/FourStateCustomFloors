@@ -819,7 +819,7 @@ PROJECTS = [
     "related": ["custom-tile-showers", "tile-flooring", "dust-free-tile-removal"],
     "town": "Joplin", "state": "MO", "state_full": "Missouri", "county": "Jasper County",
     "name": "Tile shower and bathroom floor in Joplin, MO",
-    "title": "Tile Shower and Floor in Joplin, MO | Four State Custom Floors",
+    "title": "Tile Shower in Joplin, MO | Four State Custom Floors",
     "desc": "An old shower and bathroom floor in Joplin, MO, torn out and retiled: marble-look walls, a hex shower floor, Schluter KERDI and DITRA underneath.",
     "h1": "A new tile shower and bathroom floor in Joplin, MO.", "h1_accent": "shower",
     "sub": "The old shower and floor tile came out. A new shower and a new floor went in, waterproofed and built from the subfloor up.",
@@ -873,7 +873,7 @@ PROJECTS = [
     "related": ["custom-tile-showers", "tile-flooring", "backsplashes"],
     "town": "Rogers", "state": "AR", "state_full": "Arkansas", "county": "Benton County",
     "name": "Three tiled bathrooms in Rogers, AR",
-    "title": "Tile Showers and Bathrooms in Rogers, AR | Four State Custom Floors",
+    "title": "Bathroom Tile in Rogers, AR | Four State Custom Floors",
     "desc": "Three bathrooms in one Rogers, Arkansas home: two walk-in showers, a tile tub surround, new tile floors and a curved wall in 1x12-inch marble.",
     "h1": "Three tiled bathrooms in Rogers, AR.", "h1_accent": "bathrooms",
     "sub": "Two walk-in showers, a tub and shower, tile floors in all three rooms and a curved wall covered in black and white marble.",
@@ -929,7 +929,7 @@ PROJECTS = [
     "related": ["tile-flooring", "dust-free-tile-removal", "custom-tile-showers"],
     "town": "Neosho", "state": "MO", "state_full": "Missouri", "county": "Newton County",
     "name": "Tile floors and a tiled fireplace wall in Neosho, MO",
-    "title": "Tile Floors and Fireplace in Neosho, MO | Four State Custom Floors",
+    "title": "Tile Floors in Neosho, MO | Four State Custom Floors",
     "desc": "New tile floors in a kitchen, bathroom and living room in Neosho, MO, over a self-leveled floor, plus a fireplace wall and hearth in stacked stone tile.",
     "h1": "New tile floors and a stone fireplace in Neosho, MO.", "h1_accent": "tile floors",
     "sub": "The old tile came out, the floor was leveled, and new tile went down in three rooms, with a stacked stone tile wall around the fireplace.",
@@ -1381,6 +1381,17 @@ def page_legal(slug, L):
 {GA_TAG}  <title>{e(L["title"])}</title>
   <meta name="description" content="{e(L["desc"])}">
   <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{e(L["title"])}">
+  <meta property="og:description" content="{e(L["desc"])}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:site_name" content="Four State Custom Floors">
+  <meta property="og:image" content="{SITE}/assets/share-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four State Custom Floors logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{SITE}/assets/share-image.jpg">
   <link rel="icon" href="{p}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="{p}assets/favicon-32.png">
   <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
