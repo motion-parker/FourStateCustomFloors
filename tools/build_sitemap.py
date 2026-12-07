@@ -12,6 +12,7 @@ PAGES = [
   ("backsplashes/", "backsplashes/index.html"),
   ("vinyl-plank-and-hardwood/", "vinyl-plank-and-hardwood/index.html"),
   ("dust-free-tile-removal/", "dust-free-tile-removal/index.html"),
+  ("projects/", "projects/index.html"),
   ("projects/walk-in-shower-grove-ok/", "projects/walk-in-shower-grove-ok/index.html"),
   ("projects/tile-shower-and-bathroom-floor-joplin-mo/", "projects/tile-shower-and-bathroom-floor-joplin-mo/index.html"),
   ("projects/three-bathrooms-rogers-ar/", "projects/three-bathrooms-rogers-ar/index.html"),

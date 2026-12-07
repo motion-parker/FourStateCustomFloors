@@ -1021,7 +1021,7 @@ def project_schema(pr, url):
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-          {"@type": "ListItem", "position": 2, "name": BY_SLUG[pr["service"]]["nav"], "item": f"{SITE}/{pr['service']}/"},
+          {"@type": "ListItem", "position": 2, "name": "Projects", "item": f"{SITE}/projects/"},
           {"@type": "ListItem", "position": 3, "name": pr["name"], "item": url},
         ],
       },
@@ -1135,7 +1135,7 @@ def page_project(pr):
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="{p}">Home</a></li>
-            <li><a href="{p}{pr["service"]}/">{e(svc["nav"])}</a></li>
+            <li><a href="{p}projects/">Projects</a></li>
             <li aria-current="page">{e(pr["town"])}, {e(pr["state"])}</li>
           </ol>
         </nav>
@@ -1247,6 +1247,196 @@ for pr in PROJECTS:
   with open(os.path.join(d, "index.html"), "w") as f:
     f.write(page_project(pr))
   print("wrote projects/" + pr["slug"])
+
+# ---------- Projects hub: one page that lists every project ----------
+HUB = {
+  "title": "Our Tile Projects | Four State Custom Floors",
+  "desc": "Real tile showers, floors and a fireplace we've built in Grove, Joplin, Neosho and Rogers. See the photos, the materials and how each job went together.",
+  "h1": "Tile projects across the Four State area.", "h1_accent": "Tile projects",
+  "sub": "Real jobs in real towns. Each one shows the photos, the materials and how it was built.",
+  "answer": "These are real tile jobs by Tim Schmit of Four State Custom Floors, from walk-in showers and bathroom floors to a stone fireplace wall. Each project page shows the town, the materials and how the work went together, from demo and waterproofing to the finished tile.",
+  "faqs": [
+    ("Where does Four State Custom Floors do tile work?", "We're based in Noel, Missouri, and work across the Four State area of Missouri, Kansas, Oklahoma and Arkansas, including Joplin, Neosho, Grove and Rogers, which you'll find on these project pages."),
+    ("Can I see photos of real jobs before I call?", "Yes. Each project page has photos from the job, and the pages for showers, tile floors and backsplashes have more. You can also text a photo of your own space to 417-825-8240 and we'll text or call back the same day."),
+    ("Will my project look like these?", "Every job is built around your space and the tile you choose. We give you a written quote before any work starts, so you know the price before we begin."),
+  ],
+  "cta_h": "Planning a project like these?",
+  "cta_sub": "Send us a photo of your space. We text or call back the same day, and the estimate is free.",
+}
+
+def hub_schema(url):
+  items = list(reversed(PROJECTS))
+  g = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": HUB["title"].split(" | ")[0],
+        "url": url,
+        "description": HUB["answer"],
+        "publisher": {"@type": "HomeAndConstructionBusiness", "@id": f"{SITE}/#business", "name": "Four State Custom Floors", "telephone": "+1-417-825-8240"},
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": len(items),
+          "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/projects/{pr['slug']}/", "name": pr["name"]} for i, pr in enumerate(items, 1)],
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+          {"@type": "ListItem", "position": 2, "name": "Projects", "item": url},
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HUB["faqs"]],
+      },
+    ],
+  }
+  return json.dumps(g, indent=2, ensure_ascii=False)
+
+def page_projects():
+  p = "../"
+  url = f"{SITE}/projects/"
+  items = list(reversed(PROJECTS))   # newest first
+  cards = "\n".join(f'''          <a class="card-link svc reveal" href="{pr['slug']}/">
+            {box("", pr["name"], pr["name"], pr["hero"], p=p, sizes="(min-width: 900px) 45vw, 100vw")}
+            <div class="card-body">
+              <h3 class="h3">{e(pr["name"])}.</h3>
+              <p>{e(pr["desc"])}</p>
+              <span class="more">See the project ›</span>
+            </div>
+          </a>''' for pr in items)
+  towns = "\n".join(f'          <a class="link-cta" href="{pr["slug"]}/">{e(pr["town"])}, {e(pr["state"])}&nbsp;›</a>' for pr in items)
+  faqs = "\n".join(f'''          <div class="faq-item">
+            <h3>{e(q)}</h3>
+            <p>{e(a)}</p>
+          </div>''' for q, a in HUB["faqs"])
+  h1 = e(HUB["h1"]).replace(e(HUB["h1_accent"]), '<span class="accent">' + e(HUB["h1_accent"]) + '</span>', 1)
+  share = f"{SITE}/assets/share-image.jpg"
+  return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}  <title>{e(HUB["title"])}</title>
+  <meta name="description" content="{e(HUB["desc"])}">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" href="{p}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="{p}assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{e(HUB["title"])}">
+  <meta property="og:description" content="{e(HUB["desc"])}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:site_name" content="Four State Custom Floors">
+  <meta property="og:image" content="{share}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four State Custom Floors logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{share}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{p}assets/styles.css?v={ASSET_VERSION}">
+
+  <script type="application/ld+json">
+{hub_schema(url)}
+  </script>
+</head>
+<body>
+{header(p, "projects")}
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{p}">Home</a></li>
+            <li aria-current="page">Projects</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">Our work</p>
+        <h1 class="h1">{h1}</h1>
+        <p class="subhead">{e(HUB["sub"])}</p>
+        <div class="cta-row">
+          <a class="btn" href="{p}#estimate">Get a Free Estimate</a>
+          <a class="link-cta" href="sms:+14178258240">Text us a photo&nbsp;›</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Answer block ===== -->
+    <section class="answer" aria-label="About these projects">
+      <div class="container">
+        <p class="lead reveal">{e(HUB["answer"])}</p>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section band-soft" aria-labelledby="all-h">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2" id="all-h">Every project, <span class="accent">start to finish</span>.</h2>
+          <p class="subhead">Pick a job to see the photos and how it was built.</p>
+        </div>
+        <div class="grid grid--two">
+{cards}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== By town ===== -->
+    <section class="section" aria-labelledby="town-h">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2" id="town-h">Projects by <span class="accent">town</span>.</h2>
+        </div>
+        <div class="cta-row reveal">
+{towns}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section band-soft" id="faq">
+      <div class="container split split--top">
+        <div class="faq-head reveal">
+          <h2 class="h2 h2--split"><span class="accent">Questions</span>, answered.</h2>
+          <p class="subhead">Have a question that isn\'t here? Call <a class="link-cta" style="display:inline;font-size:inherit;white-space:nowrap" href="tel:+14178258240">417-825-8240</a> and talk it over.</p>
+        </div>
+        <div class="faq-list reveal">
+{faqs}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="section final-cta">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2">{e(HUB["cta_h"])}</h2>
+          <p class="subhead">{e(HUB["cta_sub"])}</p>
+        </div>
+        <div class="cta-row reveal">
+          <a class="btn" href="{p}#estimate">Get a Free Estimate</a>
+          <a class="link-cta" href="tel:+14178258240">Call 417-825-8240&nbsp;›</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer(p)}'''
+
+with open(os.path.join(REPO, "projects", "index.html"), "w") as f:
+  f.write(page_projects())
+print("wrote projects/ (hub)")
 
 # ---------- 404 page (served by GitHub Pages for any missing URL, at any depth) ----------
 def page_404():

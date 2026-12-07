@@ -56,12 +56,12 @@ def desktop_projects(p="", current=None):
     + (f'<small>{tag}</small>' if tag else '') + '</a></li>'
     for slug, name, tag in PROJECTS)
   return f'''          <li class="has-drop">
-            <a href="{p}#projects" class="drop-toggle" aria-haspopup="true">Projects<span class="caret" aria-hidden="true"></span></a>
+            <a href="{p}projects/" class="drop-toggle" aria-haspopup="true">Projects<span class="caret" aria-hidden="true"></span></a>
             <div class="drop">
               <ul>
 {links}
               </ul>
-              <a class="drop-all" href="{p}#projects">See recent work &rsaquo;</a>
+              <a class="drop-all" href="{p}projects/">See all projects &rsaquo;</a>
             </div>
           </li>'''
 
@@ -72,6 +72,6 @@ def mobile_projects(p="", current=None):
                 <summary>Projects<span class="caret" aria-hidden="true"></span></summary>
                 <div class="m-sub-links">
 {links}
-                <a class="m-sub-all" href="{p}#projects">See recent work &rsaquo;</a>
+                <a class="m-sub-all" href="{p}projects/">See all projects &rsaquo;</a>
                 </div>
               </details>'''
