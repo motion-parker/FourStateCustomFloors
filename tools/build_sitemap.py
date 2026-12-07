@@ -12,6 +12,7 @@ PAGES = [
   ("backsplashes/", "backsplashes/index.html"),
   ("vinyl-plank-and-hardwood/", "vinyl-plank-and-hardwood/index.html"),
   ("dust-free-tile-removal/", "dust-free-tile-removal/index.html"),
+  ("projects/walk-in-shower-grove-ok/", "projects/walk-in-shower-grove-ok/index.html"),
   ("privacy/", "privacy/index.html"),
   ("terms/", "terms/index.html"),
 ]
@@ -24,7 +25,7 @@ def images(path):
   src = open(path).read()
   seen, out = set(), []
   for tag in re.findall(r"<img [^>]*>", src):
-    m = re.search(r'src="(?:\.\./)?(assets/photos/[^"]+)"', tag)
+    m = re.search(r'src="(?:\.\./)*(assets/photos/[^"]+)"', tag)
     if not m or m.group(1) in seen:
       continue
     seen.add(m.group(1))

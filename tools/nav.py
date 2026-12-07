@@ -1,4 +1,4 @@
-"""Services menu markup shared by the homepage and the service pages.
+"""Services and Projects menu markup shared by the homepage, service pages and project pages.
 
 desktop_item(p, current) -> the <li> for the main nav (hover / focus dropdown)
 mobile_item(p, current)  -> the expandable Services row for the hamburger menu
@@ -10,6 +10,11 @@ SERVICES = [
   ("backsplashes", "Backsplashes", ""),
   ("vinyl-plank-and-hardwood", "LVP and Hardwood", ""),
   ("dust-free-tile-removal", "Dust-Controlled Removal", ""),
+]
+
+# Project pages: (path from site root, link text, small tag under it)
+PROJECTS = [
+  ("projects/walk-in-shower-grove-ok", "Walk-in tile shower", "Grove, OK"),
 ]
 
 def _cur(slug, current):
@@ -38,5 +43,32 @@ def mobile_item(p="", current=None):
                 <div class="m-sub-links">
 {links}
                 <a class="m-sub-all" href="{p}#services">See all services &rsaquo;</a>
+                </div>
+              </details>'''
+
+
+def desktop_projects(p="", current=None):
+  links = "\n".join(
+    f'                <li><a href="{p}{slug}/"{_cur(slug, current)}>{name}'
+    + (f'<small>{tag}</small>' if tag else '') + '</a></li>'
+    for slug, name, tag in PROJECTS)
+  return f'''          <li class="has-drop">
+            <a href="{p}#projects" class="drop-toggle" aria-haspopup="true">Projects<span class="caret" aria-hidden="true"></span></a>
+            <div class="drop">
+              <ul>
+{links}
+              </ul>
+              <a class="drop-all" href="{p}#projects">See recent work &rsaquo;</a>
+            </div>
+          </li>'''
+
+def mobile_projects(p="", current=None):
+  links = "\n".join(
+    f'                <a href="{p}{slug}/"{_cur(slug, current)}>{name}, {tag}</a>' for slug, name, tag in PROJECTS)
+  return f'''              <details class="m-sub">
+                <summary>Projects<span class="caret" aria-hidden="true"></span></summary>
+                <div class="m-sub-links">
+{links}
+                <a class="m-sub-all" href="{p}#projects">See recent work &rsaquo;</a>
                 </div>
               </details>'''

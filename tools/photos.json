@@ -612,5 +612,82 @@
   ],
   "w": 1536,
   "h": 2048
+ },
+ "63": {
+  "name": "grove-walk-in-shower-two-niches-linear-drain",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "64": {
+  "name": "grove-shower-schluter-kerdi-before-wall-tile",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "65": {
+  "name": "grove-penny-tile-shower-floor-linear-drain",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "66": {
+  "name": "grove-penny-tile-niche-with-shelf",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "67": {
+  "name": "grove-tiled-corner-bench",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "68": {
+  "name": "grove-shower-niche-and-corner-bench",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
+ },
+ "69": {
+  "name": "grove-diamond-set-tile-accent-under-window",
+  "widths": [
+   640,
+   800,
+   1000,
+   1536
+  ],
+  "w": 2576,
+  "h": 2576
  }
 }

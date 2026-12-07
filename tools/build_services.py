@@ -25,6 +25,7 @@ SERVICES = [
   {
     "slug": "custom-tile-showers", "h1_accent": "showers", "nav": "Custom Tile Showers", "short": "Custom tile showers",
     "projects_sub": "Real showers we've built around the Four State area.",
+    "case_study": ("projects/walk-in-shower-grove-ok/", "See how we built a walk-in shower in Grove, OK"),
     "title": "Custom Tile Showers | Four State Custom Floors",
     "desc": "Walk-in showers and tub-to-shower conversions, $4,000 to $12,000, fully waterproofed with Schluter. Done in 7 to 14 working days. Call 417-825-8240.",
     "eyebrow": "Our specialty",
@@ -410,7 +411,7 @@ def header(p, current=None):
       <nav class="nav" aria-label="Main">
         <ul>
 {nav.desktop_item(p, current)}
-          <li><a href="{p}#projects">Projects</a></li>
+{nav.desktop_projects(p, current)}
           <li><a href="{p}#about">About</a></li>
           <li><a href="{p}#reviews">Reviews</a></li>
           <li><a href="{p}#faq">FAQ</a></li>
@@ -425,7 +426,7 @@ def header(p, current=None):
           <div class="menu-panel">
             <nav aria-label="Mobile">
 {nav.mobile_item(p, current)}
-              <a href="{p}#projects">Projects</a>
+{nav.mobile_projects(p, current)}
               <a href="{p}#about">About</a>
               <a href="{p}#reviews">Reviews</a>
               <a href="{p}#faq">FAQ</a>
@@ -542,6 +543,11 @@ def page(s):
             <h3>{e(t)}</h3>
             <p class="caption">{e(PROJECT_TOWNS.get(t, "[Town, ST]"))}</p>
           </article>''' for t, n, a, pos in proj_list)
+  cs = s.get("case_study")
+  case_link = (f'''        <div class="cta-row reveal" style="margin-top:32px">
+          <a class="link-cta" href="{p}{cs[0]}">{e(cs[1])}&nbsp;›</a>
+        </div>
+''' if cs else "")
   projects_section = (f'''    <!-- ===== Projects ===== -->
     <section class="section" aria-labelledby="proj-h">
       <div class="container">
@@ -552,7 +558,7 @@ def page(s):
         <div class="grid">
 {projs}
         </div>
-      </div>
+{case_link}      </div>
     </section>
 
 ''' if proj_list else "")
@@ -753,6 +759,284 @@ for s in SERVICES:
   with open(os.path.join(d, "index.html"), "w") as f:
     f.write(accent_h2s(page(s), s["slug"]))
   print("wrote", s["slug"])
+
+# ---------- Project pages: one real job in one town ----------
+# Each page tells the story of a single job from Tim's own photos and description.
+# Only state what Tim said or what the photos show. No made-up customer quotes, prices or timelines.
+PROJECTS = [
+  {
+    "slug": "walk-in-shower-grove-ok",
+    "service": "custom-tile-showers",
+    "town": "Grove", "state": "OK", "state_full": "Oklahoma", "county": "Delaware County",
+    "name": "Walk-in tile shower in Grove, OK",
+    "title": "Walk-In Tile Shower in Grove, OK | Four State Custom Floors",
+    "desc": "A walk-in shower we built in Grove, Oklahoma: 2x4-foot marble-look wall tile, a penny tile floor with a linear drain and Schluter KERDI waterproofing.",
+    "h1": "A walk-in tile shower in Grove, OK.", "h1_accent": "walk-in",
+    "sub": "Big marble-look tile on the walls, penny tile on the floor and a linear drain, built from the waterproofing up just across the state line from our home base in Noel.",
+    "answer": "In Grove, Oklahoma, Tim Schmit of Four State Custom Floors built this walk-in shower with 2-by-4-foot marble-look wall tile, a penny tile floor that slopes to a linear drain, two recessed niches and a tiled corner bench. The walls and floor were waterproofed with Schluter KERDI before any tile went on.",
+    "facts": [
+      ("Location", "Grove, Oklahoma, in Delaware County on Grand Lake."),
+      ("Project", "Walk-in tile shower."),
+      ("Wall tile", "2-by-4-foot marble-look tile on every wall."),
+      ("Floor", "Penny round mosaic, sloped to the drain."),
+      ("Drain", "A linear drain along the back wall."),
+      ("Waterproofing", "Schluter KERDI on the walls and floor, under all the tile."),
+      ("Storage", "Two recessed niches with penny tile backs, a shelf and metal edge trim."),
+      ("Seating", "A tiled corner bench to match the walls."),
+      ("Accent", "A column of diamond-set tile running up to a window in the shower wall."),
+    ],
+    "steps": [
+      ("Waterproofing first.", "Before any tile, the walls and floor were covered in Schluter KERDI, a waterproof membrane, with the seams and corners sealed. It's the part you never see, and it's what keeps water out of the walls for years."),
+      ("The floor.", "Penny round mosaic went down on the shower floor, sloped in one direction toward a linear drain that runs along the back wall."),
+      ("The walls.", "2-by-4-foot marble-look tiles went up on every wall. Big tile means fewer grout lines to scrub, and it takes flat walls and careful setting to keep every edge even."),
+      ("The details.", "Two recessed niches with penny tile backs and a shelf, finished with metal edge trim, a corner bench tiled to match, and a column of diamond-set tile on one wall."),
+    ],
+    "details": [
+      ("Linear drain", "grove-penny-tile-shower-floor-linear-drain", "Penny tile shower floor sloping to a linear drain along the base of a marble-look tile wall", "50% 50%",
+       "The drain runs along the back wall, so the floor slopes one way. The penny tile stays in one smooth, even plane with no dip in the middle."),
+      ("Recessed niches", "grove-penny-tile-niche-with-shelf", "Recessed shower niche with a penny tile back, a white shelf and metal edge trim in a marble-look tile wall", "50% 50%",
+       "Penny tile backs tie the niches to the floor. Metal trim finishes the edges, and a shelf splits each niche in two."),
+      ("Corner bench", "grove-tiled-corner-bench", "Tiled corner bench in a marble-look tile shower", "50% 88%",
+       "A spot to sit or prop a foot, tiled in the same marble-look tile as the walls."),
+      ("Diamond accent", "grove-diamond-set-tile-accent-under-window", "Column of diamond-set marble-look tiles running up to a long window in the shower wall", "50% 40%",
+       "One section of wall turns the same tile on its point. Every diamond has to line up with the tile around it and meet the window evenly."),
+    ],
+    "hero": ("grove-walk-in-shower-two-niches-linear-drain", "Walk-in shower in Grove, OK with large marble-look wall tile, two penny tile niches, a corner bench and a penny tile floor with a linear drain", "50% 30%"),
+    "steps_img": ("grove-shower-schluter-kerdi-before-wall-tile", "Shower walls covered in orange Schluter KERDI waterproofing above a finished penny tile floor, before the wall tile went on", "50% 45%"),
+    "faqs": [
+      ("How much does a walk-in tile shower cost in Grove, OK?", "Most of our custom tile showers run $4,000 to $12,000, depending on size, tile and features like niches, benches and linear drains. You buy the tile, and the price includes setting and Schluter waterproofing materials. You get a written quote before any work starts."),
+      ("Do you build showers in Grove, Oklahoma?", "Yes. Grove is just across the state line from our home base in Noel, Missouri, and we work across Delaware County and the Grand Lake area."),
+      ("Why use a linear drain with a penny tile floor?", "A linear drain runs along one wall, so the floor slopes in one direction instead of down to a drain in the middle. That keeps small tiles like penny rounds in a smooth, even plane, and it works well in walk-in showers."),
+      ("Can 2-by-4-foot tiles go on shower walls?", "Yes. Large tiles mean fewer grout lines to clean. They need flat walls and careful setting so every edge lines up, which is why the prep matters as much as the tile."),
+      ("What waterproofing is behind this shower?", "Schluter KERDI, a waterproof membrane that goes on the walls and floor before any tile. We use it on every shower we build."),
+    ],
+    "cta_h": "Planning a shower near Grove?",
+    "cta_sub": "Send us a photo of your bathroom. We text or call back the same day, and the estimate is free.",
+  },
+]
+
+def project_schema(pr, url):
+  img_url = lambda n: f"{SITE}/assets/photos/{n}-1536.webp"
+  imgs = [pr["hero"][0], pr["steps_img"][0]] + [d[1] for d in pr["details"]]
+  g = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": pr["name"],
+        "headline": pr["name"],
+        "url": url,
+        "description": pr["answer"],
+        "image": [img_url(n) for n in imgs],
+        "about": {"@type": "Service", "name": BY_SLUG[pr["service"]]["nav"], "url": f"{SITE}/{pr['service']}/"},
+        "locationCreated": {"@type": "Place", "name": f"{pr['town']}, {pr['state']}",
+                            "address": {"@type": "PostalAddress", "addressLocality": pr["town"], "addressRegion": pr["state"], "addressCountry": "US"}},
+        "creator": {"@type": "Person", "name": "Tim Schmit"},
+        "publisher": {"@type": "HomeAndConstructionBusiness", "@id": f"{SITE}/#business", "name": "Four State Custom Floors", "telephone": "+1-417-825-8240"},
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+          {"@type": "ListItem", "position": 2, "name": BY_SLUG[pr["service"]]["nav"], "item": f"{SITE}/{pr['service']}/"},
+          {"@type": "ListItem", "position": 3, "name": pr["name"], "item": url},
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pr["faqs"]],
+      },
+    ],
+  }
+  return json.dumps(g, indent=2, ensure_ascii=False)
+
+def page_project(pr):
+  p = "../../"
+  url = f"{SITE}/projects/{pr['slug']}/"
+  svc = BY_SLUG[pr["service"]]
+  facts = "\n".join(f'          <li><span class="check" aria-hidden="true">✓</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for t, d in pr["facts"])
+  steps = "\n".join(f'''            <li class="step">
+              <span class="step-num" aria-hidden="true">{i}</span>
+              <div>
+                <h3>{e(t)}</h3>
+                <p>{e(d)}</p>
+              </div>
+            </li>''' for i, (t, d) in enumerate(pr["steps"], 1))
+  details = "\n".join(f'''          <article class="bento-card bento-third reveal">
+            {box("", t, t, (n, a, pos), p=p)}
+            <div class="bento-text"><h3 class="h3">{e(t)}.</h3><p>{e(d)}</p></div>
+          </article>''' for t, n, a, pos, d in pr["details"])
+  faqs = "\n".join(f'''          <div class="faq-item">
+            <h3>{e(q)}</h3>
+            <p>{e(a)}</p>
+          </div>''' for q, a in pr["faqs"])
+  rel_slugs = [pr["service"]] + [r for r in svc["related"] if r != pr["service"]][:2]
+  rel = "\n".join(f'''          <a class="card-link svc reveal" href="{p}{r}/">
+            {box("", BY_SLUG[r]['nav'], CARD_PH[r], CARD_IMG.get(r), p=p, sizes="(min-width: 900px) 30vw, 100vw")}
+            <div class="card-body">
+              <h3 class="h3">{e(BY_SLUG[r]['short'])}.</h3>
+              <p>{e(CARD_LINE[r])}</p>
+              <span class="more">Learn more ›</span>
+            </div>
+          </a>''' for r in rel_slugs)
+  h1 = e(pr["h1"]).replace(e(pr["h1_accent"]), '<span class="accent">' + e(pr["h1_accent"]) + '</span>', 1)
+  share = f"{SITE}/assets/share-project-{pr['slug']}.jpg"
+  return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{GA_TAG}  <title>{e(pr["title"])}</title>
+  <meta name="description" content="{e(pr["desc"])}">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" href="{p}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="{p}assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{e(pr["title"])}">
+  <meta property="og:description" content="{e(pr["desc"])}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:site_name" content="Four State Custom Floors">
+  <meta property="og:image" content="{share}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(pr["hero"][1])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{share}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{p}assets/styles.css?v={ASSET_VERSION}">
+
+  <script type="application/ld+json">
+{project_schema(pr, url)}
+  </script>
+</head>
+<body>
+{header(p, "projects/" + pr["slug"])}
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{p}">Home</a></li>
+            <li><a href="{p}{pr["service"]}/">{e(svc["nav"])}</a></li>
+            <li aria-current="page">{e(pr["town"])}, {e(pr["state"])}</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">Project · {e(pr["town"])}, {e(pr["state"])}</p>
+        <h1 class="h1">{h1}</h1>
+        <p class="subhead">{e(pr["sub"])}</p>
+        <div class="cta-row">
+          <a class="btn" href="{p}#estimate">Get a Free Estimate</a>
+          <a class="link-cta" href="sms:+14178258240">Text us a photo&nbsp;›</a>
+        </div>
+        {box("hero-photo", pr["name"], pr["name"], pr["hero"], p=p, sizes="(min-width: 1240px) 1192px, 100vw", eager=True)}
+      </div>
+    </section>
+
+    <!-- ===== Answer block ===== -->
+    <section class="answer" aria-label="About this project">
+      <div class="container">
+        <p class="lead reveal">{e(pr["answer"])}</p>
+      </div>
+    </section>
+
+    <!-- ===== At a glance ===== -->
+    <section class="section band-soft" aria-labelledby="facts-h">
+      <div class="container split split--top">
+        <div class="faq-head reveal">
+          <h2 class="h2 h2--split" id="facts-h">The project at a <span class="accent">glance</span>.</h2>
+          <p class="subhead">Everything that went into this shower, start to finish.</p>
+        </div>
+        <ul class="check-list reveal">
+{facts}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== How it came together ===== -->
+    <section class="section" aria-labelledby="proc-h">
+      <div class="container split">
+        <div class="split-text reveal">
+          <h2 class="h2 h2--split" id="proc-h">How it came <span class="accent">together</span>.</h2>
+          <ol class="steps">
+{steps}
+          </ol>
+          <p class="promise">Owner on every job · Written quote, no surprises · Dust control · Full cleanup</p>
+        </div>
+        <div class="split-media reveal">
+          {box("steps-photo", "Waterproofing", "Waterproofing", pr["steps_img"], p=p, sizes="(min-width: 900px) 45vw, 100vw")}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Details ===== -->
+    <section class="section band-soft" aria-labelledby="det-h">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2" id="det-h">The details up <span class="accent">close</span>.</h2>
+          <p class="subhead">The small choices that make a shower easy to live with.</p>
+        </div>
+        <div class="{'grid grid--two' if len(pr['details']) == 4 else 'grid'}">
+{details}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container split split--top">
+        <div class="faq-head reveal">
+          <h2 class="h2 h2--split"><span class="accent">Questions</span>, answered.</h2>
+          <p class="subhead">Have a question that isn\'t here? Call <a class="link-cta" style="display:inline;font-size:inherit;white-space:nowrap" href="tel:+14178258240">417-825-8240</a> and talk it over.</p>
+        </div>
+        <div class="faq-list reveal">
+{faqs}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Related services ===== -->
+    <section class="section band-soft" aria-labelledby="rel-h">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2" id="rel-h">More for your <span class="accent">home</span>.</h2>
+        </div>
+        <div class="grid">
+{rel}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="section final-cta">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2">{e(pr["cta_h"])}</h2>
+          <p class="subhead">{e(pr["cta_sub"])}</p>
+        </div>
+        <div class="cta-row reveal">
+          <a class="btn" href="{p}#estimate">Get a Free Estimate</a>
+          <a class="link-cta" href="tel:+14178258240">Call 417-825-8240&nbsp;›</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer(p)}'''
+
+for pr in PROJECTS:
+  d = os.path.join(REPO, "projects", pr["slug"])
+  os.makedirs(d, exist_ok=True)
+  with open(os.path.join(d, "index.html"), "w") as f:
+    f.write(page_project(pr))
+  print("wrote projects/" + pr["slug"])
 
 # ---------- 404 page (served by GitHub Pages for any missing URL, at any depth) ----------
 def page_404():
