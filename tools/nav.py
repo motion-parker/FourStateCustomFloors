@@ -15,6 +15,8 @@ SERVICES = [
 # Project pages: (path from site root, link text, small tag under it)
 PROJECTS = [
   ("projects/walk-in-shower-grove-ok", "Walk-in tile shower", "Grove, OK"),
+  ("projects/tile-shower-and-bathroom-floor-joplin-mo", "Shower and bathroom floor", "Joplin, MO"),
+  ("projects/three-bathrooms-rogers-ar", "Three tiled bathrooms", "Rogers, AR"),
 ]
 
 def _cur(slug, current):

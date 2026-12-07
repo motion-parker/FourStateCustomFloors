@@ -25,7 +25,7 @@ SERVICES = [
   {
     "slug": "custom-tile-showers", "h1_accent": "showers", "nav": "Custom Tile Showers", "short": "Custom tile showers",
     "projects_sub": "Real showers we've built around the Four State area.",
-    "case_study": ("projects/walk-in-shower-grove-ok/", "See how we built a walk-in shower in Grove, OK"),
+    "case_study": [("projects/walk-in-shower-grove-ok/", "A walk-in shower in Grove, OK"), ("projects/tile-shower-and-bathroom-floor-joplin-mo/", "A shower and bathroom floor in Joplin, MO"), ("projects/three-bathrooms-rogers-ar/", "Three bathrooms in Rogers, AR")],
     "title": "Custom Tile Showers | Four State Custom Floors",
     "desc": "Walk-in showers and tub-to-shower conversions, $4,000 to $12,000, fully waterproofed with Schluter. Done in 7 to 14 working days. Call 417-825-8240.",
     "eyebrow": "Our specialty",
@@ -77,6 +77,7 @@ SERVICES = [
   {
     "slug": "tile-flooring", "h1_accent": "floors", "nav": "Tile Floors", "short": "Tile floors",
     "projects_sub": "Real tile floors we've laid around the Four State area.",
+    "case_study": [("projects/tile-shower-and-bathroom-floor-joplin-mo/", "A shower and bathroom floor in Joplin, MO"), ("projects/three-bathrooms-rogers-ar/", "Three bathrooms in Rogers, AR")],
     "title": "Tile Floor Installation | Four State Custom Floors",
     "desc": "Tile floors from $10 to $25 per sq ft, set over Schluter DITRA so they don't crack. Serving the Four State area for 28 years. Call 417-825-8240.",
     "eyebrow": "Tile floors",
@@ -543,10 +544,9 @@ def page(s):
             <h3>{e(t)}</h3>
             <p class="caption">{e(PROJECT_TOWNS.get(t, "[Town, ST]"))}</p>
           </article>''' for t, n, a, pos in proj_list)
-  cs = s.get("case_study")
+  cs = s.get("case_study") or []
   case_link = (f'''        <div class="cta-row reveal" style="margin-top:32px">
-          <a class="link-cta" href="{p}{cs[0]}">{e(cs[1])}&nbsp;›</a>
-        </div>
+{"".join(f'          <a class="link-cta" href="{p}{u}">{e(t)}&nbsp;›</a>' + chr(10) for u, t in cs)}        </div>
 ''' if cs else "")
   projects_section = (f'''    <!-- ===== Projects ===== -->
     <section class="section" aria-labelledby="proj-h">
@@ -813,6 +813,116 @@ PROJECTS = [
     "cta_h": "Planning a shower near Grove?",
     "cta_sub": "Send us a photo of your bathroom. We text or call back the same day, and the estimate is free.",
   },
+  {
+    "slug": "tile-shower-and-bathroom-floor-joplin-mo",
+    "service": "custom-tile-showers",
+    "related": ["custom-tile-showers", "tile-flooring", "dust-free-tile-removal"],
+    "town": "Joplin", "state": "MO", "state_full": "Missouri", "county": "Jasper County",
+    "name": "Tile shower and bathroom floor in Joplin, MO",
+    "title": "Tile Shower and Floor in Joplin, MO | Four State Custom Floors",
+    "desc": "An old shower and bathroom floor in Joplin, MO, torn out and retiled: marble-look walls, a hex shower floor, Schluter KERDI and DITRA underneath.",
+    "h1": "A new tile shower and bathroom floor in Joplin, MO.", "h1_accent": "shower",
+    "sub": "The old shower and floor tile came out. A new shower and a new floor went in, waterproofed and built from the subfloor up.",
+    "answer": "In Joplin, Missouri, Tim Schmit of Four State Custom Floors tore out an old tile shower and bathroom floor and replaced both. The new shower has large marble-look wall tile, a hex mosaic floor sloped to a square drain, an angled curb and a tall two-shelf niche, all over Schluter KERDI waterproofing. The bathroom floor went down over Schluter DITRA so the tile won't crack.",
+    "facts_sub": "Everything that went into this shower and floor, start to finish.",
+    "details_sub": "What you see, and what's underneath it.",
+    "facts": [
+      ("Location", "Joplin, Missouri, in Jasper County."),
+      ("Project", "A new tile shower and bathroom floor, replacing the old ones."),
+      ("Demo", "The existing shower and bathroom floor tile were torn out first."),
+      ("Shower walls", "Large rectangular marble-look tile, set in a staggered pattern."),
+      ("Shower floor", "Hex mosaic, sloped to a square center drain."),
+      ("Curb", "An angled curb, tiled to match, with metal edge trim."),
+      ("Storage", "A tall recessed niche with a hex tile back and two shelves."),
+      ("Bathroom floor", "Large rectangular marble-look tile to match the shower."),
+      ("Waterproofing", "Schluter KERDI on the shower walls, niche, curb and floor."),
+      ("Under the floor", "Schluter DITRA under the bathroom floor tile."),
+    ],
+    "steps": [
+      ("Out with the old.", "The old shower and the old bathroom floor tile came out, down to what's underneath, so the new work starts on a clean, solid base."),
+      ("Waterproofing the shower.", "Schluter KERDI went on the shower walls, the niche and the curb, with every seam and corner sealed, so water can't get into the walls."),
+      ("The shower floor.", "Hex mosaic went down on the shower floor, sloped from every side to a square center drain."),
+      ("DITRA on the bathroom floor.", "Before any floor tile, Schluter DITRA went down over the subfloor. It lets the subfloor move a little through the seasons without cracking the tile or grout above it."),
+      ("Tile and finish.", "Marble-look tile went up on the shower walls and down on the bathroom floor, with metal trim on the curb and niche edges."),
+    ],
+    "details": [
+      ("Tall niche", "joplin-tall-shower-niche-two-shelves-hex-back", "Tall recessed shower niche with a hex mosaic back, two shelves and white edge trim in marble-look wall tile", "50% 45%",
+       "One tall niche with two shelves holds everything from shampoo to a razor. The hex tile back matches the shower floor."),
+      ("Hex floor and drain", "joplin-hex-mosaic-shower-floor-square-drain", "Hex mosaic shower floor sloping to a square drain, inside an angled tiled curb", "50% 50%",
+       "Small hex tiles follow the slope to a square drain in the middle, and they grip better underfoot than big tile."),
+      ("DITRA underneath", "joplin-schluter-ditra-bathroom-floor-before-tile", "Orange Schluter DITRA membrane covering a bathroom floor before tile", "50% 50%",
+       "The orange layer you'll never see again. It's what keeps a new tile floor from cracking."),
+      ("The finished floor", "joplin-marble-look-bathroom-floor-tile", "Finished bathroom floor in large rectangular marble-look tile", "50% 60%",
+       "Large marble-look tile across the bathroom floor, matching the shower walls."),
+    ],
+    "hero": ("joplin-tile-shower-angled-curb-niche-hex-floor", "Tile shower in Joplin, MO with marble-look wall tile, a tall niche, a hex mosaic floor and an angled tiled curb", "50% 55%"),
+    "steps_img": ("joplin-shower-kerdi-hex-floor-ditra-bathroom-floor", "Shower walls covered in Schluter KERDI above a finished hex shower floor, with Schluter DITRA on the bathroom floor", "50% 50%"),
+    "faqs": [
+      ("How much does a new tile shower and bathroom floor cost in Joplin, MO?", "Most of our custom tile showers run $4,000 to $12,000. Tile floors run $10 to $25 per square foot, and removing old tile is about $4 per square foot. You buy the tile, and our price includes setting and Schluter materials. You get a written quote before any work starts."),
+      ("Do you tear out the old shower and floor tile?", "Yes. We remove the old tile with the work area sealed off and dust control running, so the rest of your house stays clean. Removal usually takes 1 to 2 days per room."),
+      ("What is Schluter DITRA?", "DITRA is an orange membrane that goes between the subfloor and the tile. It lets the subfloor move a little through the seasons without cracking the tile or grout. We use it under every tile floor."),
+      ("Can you do the shower and the bathroom floor in one job?", "Yes, and it's often the best way to do it. The tile can match, the transitions line up, and you only have one project instead of two. Showers usually take 7 to 14 working days."),
+      ("Do you work in Joplin?", "Yes. We work across Joplin and the rest of Jasper County, along with the whole Four State area."),
+    ],
+    "cta_h": "Ready to redo your shower and floor in Joplin?",
+    "cta_sub": "Send us a photo of your bathroom. We text or call back the same day, and the estimate is free.",
+  },
+  {
+    "slug": "three-bathrooms-rogers-ar",
+    "service": "custom-tile-showers",
+    "related": ["custom-tile-showers", "tile-flooring", "backsplashes"],
+    "town": "Rogers", "state": "AR", "state_full": "Arkansas", "county": "Benton County",
+    "name": "Three tiled bathrooms in Rogers, AR",
+    "title": "Tile Showers and Bathrooms in Rogers, AR | Four State Custom Floors",
+    "desc": "Three bathrooms in one Rogers, Arkansas home: two walk-in showers, a tile tub surround, new tile floors and a curved wall in 1x12-inch marble.",
+    "h1": "Three tiled bathrooms in Rogers, AR.", "h1_accent": "bathrooms",
+    "sub": "Two walk-in showers, a tub and shower, tile floors in all three rooms and a curved wall covered in black and white marble.",
+    "answer": "In Rogers, Arkansas, Tim Schmit of Four State Custom Floors tiled three bathrooms in one home: two walk-in showers, a tub and shower combination, and new tile floors in all three rooms. The standout is a curved bathroom wall covered in 1-by-12-inch marble, set in black and white bands that follow the radius.",
+    "facts_sub": "Everything that went into this home's three bathrooms.",
+    "details_sub": "A closer look at each room.",
+    "facts": [
+      ("Location", "Rogers, Arkansas, in Benton County."),
+      ("Project", "Three bathrooms in one home."),
+      ("Showers", "Two walk-in showers and one tub and shower combination."),
+      ("Floors", "New tile floors in all three bathrooms."),
+      ("Curved wall", "1-by-12-inch marble on a radius wall, in black and white bands."),
+      ("Main shower", "Large marble-look tile on the walls and floor, with a linear drain and a glass panel."),
+      ("Tub and shower", "Marble hex mosaic with brass hex accents, from the tub apron to the ceiling."),
+      ("Second walk-in", "Marble subway tile walls over a marble and brass hex floor that runs through the whole bathroom."),
+    ],
+    "steps": [
+      ("The curved wall.", "1-by-12-inch marble went up on a radius wall, one narrow piece at a time, so the black and white bands wrap the curve without gaps or flat spots."),
+      ("The main walk-in shower.", "Large marble-look tile on the walls and floor, sloped to a linear drain along one wall so the big floor tiles stay flat."),
+      ("The tub and shower.", "Marble hex mosaic with brass hex accents covers the walls and the tub apron, finished with brass edge trim."),
+      ("The second walk-in shower.", "Marble subway tile on the walls, with the same marble and brass hex mosaic on the shower floor and across the whole bathroom floor."),
+      ("Floors in every room.", "Each bathroom got a new tile floor to match its shower."),
+    ],
+    "details": [
+      ("Curved marble wall", "rogers-fluted-marble-stripes-closeup", "Curved bathroom wall covered in 1x12-inch black and white marble set in horizontal bands", "50% 50%",
+       "Narrow 1-by-12-inch pieces are what let the marble bend around the curve. The black and white bands stay level the whole way around."),
+      ("Linear drain", "rogers-linear-drain-closeup", "Linear drain with a herringbone grate along the wall of a large-format marble-look tile shower floor", "50% 50%",
+       "The drain runs along the wall, so the large floor tiles slope one way and stay flat."),
+      ("Large-format shower", "rogers-large-format-shower-linear-drain-glass", "Walk-in shower with large marble-look wall and floor tile, a linear drain, a glass panel and brass fixtures", "50% 55%",
+       "Big tile on the walls and floor means fewer grout lines, and it pairs with the brass fixtures and glass."),
+      ("Hex tub surround", "rogers-hex-mosaic-tub-shower-brass-accents", "Tub and shower surround in marble hex mosaic with brass hex accents and brass edge trim", "50% 50%",
+       "Marble hex mosaic with brass accents from the tub to the ceiling, edged in brass trim."),
+      ("Large-format floor", "rogers-large-format-marble-look-bathroom-floor", "Large marble-look tile floor in a bathroom with a hex mosaic tub surround", "50% 65%",
+       "Big marble-look floor tile keeps the room calm next to the busy mosaic."),
+      ("Hex floor throughout", "rogers-brass-hex-mosaic-bathroom-floor", "Marble and brass hex mosaic floor running through a bathroom into a curbless walk-in shower", "50% 60%",
+       "The same hex mosaic runs from the doorway into the shower, so the floor reads as one surface."),
+    ],
+    "hero": ("rogers-marble-subway-curbless-shower-brass-hex-floor", "Walk-in shower in Rogers, AR with marble subway tile walls, a glass panel, brass fixtures and a marble and brass hex mosaic floor", "50% 55%"),
+    "steps_img": ("rogers-radius-wall-1x12-fluted-marble-stripes", "Curved bathroom wall in 1x12-inch black and white marble bands next to a large-format tile shower", "50% 45%"),
+    "faqs": [
+      ("How much does a tile shower cost in Rogers, AR?", "Most of our custom tile showers run $4,000 to $12,000, depending on size, tile and features. Tile floors run $10 to $25 per square foot. You buy the tile, and the price includes setting and waterproofing materials. You get a written quote before any work starts."),
+      ("Do you work in Rogers and Northwest Arkansas?", "Yes. We work in Rogers, Bentonville, Bella Vista and across Benton County, along with the rest of the Four State area."),
+      ("Can you tile a curved wall?", "Yes. Narrow pieces, like the 1-by-12-inch marble on this job, can follow a radius. It takes careful layout so every row stays level all the way around the curve."),
+      ("Can you tile several bathrooms in one project?", "Yes. On this job we did two walk-in showers, a tub and shower, and the floors in all three bathrooms. You get one written quote for the whole project."),
+      ("What tile works on a bathroom floor that runs into the shower?", "Small mosaics like hex tile work well because they follow the slope to the drain and give good grip. That lets one floor run from the doorway into a curbless shower."),
+    ],
+    "cta_h": "Planning a bathroom in Northwest Arkansas?",
+    "cta_sub": "Send us a photo of your bathroom. We text or call back the same day, and the estimate is free.",
+  },
 ]
 
 def project_schema(pr, url):
@@ -870,7 +980,7 @@ def page_project(pr):
             <h3>{e(q)}</h3>
             <p>{e(a)}</p>
           </div>''' for q, a in pr["faqs"])
-  rel_slugs = [pr["service"]] + [r for r in svc["related"] if r != pr["service"]][:2]
+  rel_slugs = pr.get("related") or ([pr["service"]] + [r for r in svc["related"] if r != pr["service"]][:2])
   rel = "\n".join(f'''          <a class="card-link svc reveal" href="{p}{r}/">
             {box("", BY_SLUG[r]['nav'], CARD_PH[r], CARD_IMG.get(r), p=p, sizes="(min-width: 900px) 30vw, 100vw")}
             <div class="card-body">
@@ -952,7 +1062,7 @@ def page_project(pr):
       <div class="container split split--top">
         <div class="faq-head reveal">
           <h2 class="h2 h2--split" id="facts-h">The project at a <span class="accent">glance</span>.</h2>
-          <p class="subhead">Everything that went into this shower, start to finish.</p>
+          <p class="subhead">{e(pr.get("facts_sub", "Everything that went into this shower, start to finish."))}</p>
         </div>
         <ul class="check-list reveal">
 {facts}
@@ -971,7 +1081,7 @@ def page_project(pr):
           <p class="promise">Owner on every job · Written quote, no surprises · Dust control · Full cleanup</p>
         </div>
         <div class="split-media reveal">
-          {box("steps-photo", "Waterproofing", "Waterproofing", pr["steps_img"], p=p, sizes="(min-width: 900px) 45vw, 100vw")}
+          {box("steps-photo", pr["steps_img"][1], "Waterproofing", pr["steps_img"], p=p, sizes="(min-width: 900px) 45vw, 100vw")}
         </div>
       </div>
     </section>
@@ -981,7 +1091,7 @@ def page_project(pr):
       <div class="container">
         <div class="section-head reveal">
           <h2 class="h2" id="det-h">The details up <span class="accent">close</span>.</h2>
-          <p class="subhead">The small choices that make a shower easy to live with.</p>
+          <p class="subhead">{e(pr.get("details_sub", "The small choices that make a shower easy to live with."))}</p>
         </div>
         <div class="{'grid grid--two' if len(pr['details']) == 4 else 'grid'}">
 {details}

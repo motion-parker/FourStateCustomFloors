@@ -689,5 +689,159 @@
   ],
   "w": 2576,
   "h": 2576
+ },
+ "70": {
+  "name": "joplin-tile-shower-angled-curb-niche-hex-floor",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "71": {
+  "name": "joplin-shower-kerdi-hex-floor-ditra-bathroom-floor",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1932,
+  "h": 2576
+ },
+ "72": {
+  "name": "joplin-tall-shower-niche-two-shelves-hex-back",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "73": {
+  "name": "joplin-hex-mosaic-shower-floor-square-drain",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "74": {
+  "name": "joplin-schluter-ditra-bathroom-floor-before-tile",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "75": {
+  "name": "joplin-marble-look-bathroom-floor-tile",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1932,
+  "h": 2576
+ },
+ "76": {
+  "name": "rogers-marble-subway-curbless-shower-brass-hex-floor",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "77": {
+  "name": "rogers-radius-wall-1x12-fluted-marble-stripes",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "78": {
+  "name": "rogers-fluted-marble-stripes-closeup",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "79": {
+  "name": "rogers-large-format-shower-linear-drain-glass",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1932,
+  "h": 2576
+ },
+ "80": {
+  "name": "rogers-linear-drain-closeup",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1932,
+  "h": 2576
+ },
+ "81": {
+  "name": "rogers-hex-mosaic-tub-shower-brass-accents",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1932,
+  "h": 2576
+ },
+ "82": {
+  "name": "rogers-large-format-marble-look-bathroom-floor",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
+ },
+ "83": {
+  "name": "rogers-brass-hex-mosaic-bathroom-floor",
+  "widths": [
+   640,
+   800,
+   1000,
+   1500
+  ],
+  "w": 1512,
+  "h": 2016
  }
 }
