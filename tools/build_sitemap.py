@@ -15,6 +15,7 @@ PAGES = [
   ("projects/walk-in-shower-grove-ok/", "projects/walk-in-shower-grove-ok/index.html"),
   ("projects/tile-shower-and-bathroom-floor-joplin-mo/", "projects/tile-shower-and-bathroom-floor-joplin-mo/index.html"),
   ("projects/three-bathrooms-rogers-ar/", "projects/three-bathrooms-rogers-ar/index.html"),
+  ("projects/tile-floors-and-fireplace-neosho-mo/", "projects/tile-floors-and-fireplace-neosho-mo/index.html"),
   ("privacy/", "privacy/index.html"),
   ("terms/", "terms/index.html"),
 ]

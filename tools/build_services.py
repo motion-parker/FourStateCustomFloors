@@ -77,7 +77,7 @@ SERVICES = [
   {
     "slug": "tile-flooring", "h1_accent": "floors", "nav": "Tile Floors", "short": "Tile floors",
     "projects_sub": "Real tile floors we've laid around the Four State area.",
-    "case_study": [("projects/tile-shower-and-bathroom-floor-joplin-mo/", "A shower and bathroom floor in Joplin, MO"), ("projects/three-bathrooms-rogers-ar/", "Three bathrooms in Rogers, AR")],
+    "case_study": [("projects/tile-floors-and-fireplace-neosho-mo/", "Floors and a fireplace in Neosho, MO"), ("projects/tile-shower-and-bathroom-floor-joplin-mo/", "A shower and bathroom floor in Joplin, MO"), ("projects/three-bathrooms-rogers-ar/", "Three bathrooms in Rogers, AR")],
     "title": "Tile Floor Installation | Four State Custom Floors",
     "desc": "Tile floors from $10 to $25 per sq ft, set over Schluter DITRA so they don't crack. Serving the Four State area for 28 years. Call 417-825-8240.",
     "eyebrow": "Tile floors",
@@ -923,6 +923,79 @@ PROJECTS = [
     "cta_h": "Planning a bathroom in Northwest Arkansas?",
     "cta_sub": "Send us a photo of your bathroom. We text or call back the same day, and the estimate is free.",
   },
+  {
+    "slug": "tile-floors-and-fireplace-neosho-mo",
+    "service": "tile-flooring",
+    "related": ["tile-flooring", "dust-free-tile-removal", "custom-tile-showers"],
+    "town": "Neosho", "state": "MO", "state_full": "Missouri", "county": "Newton County",
+    "name": "Tile floors and a tiled fireplace wall in Neosho, MO",
+    "title": "Tile Floors and Fireplace in Neosho, MO | Four State Custom Floors",
+    "desc": "New tile floors in a kitchen, bathroom and living room in Neosho, MO, over a self-leveled floor, plus a fireplace wall and hearth in stacked stone tile.",
+    "h1": "New tile floors and a stone fireplace in Neosho, MO.", "h1_accent": "tile floors",
+    "sub": "The old tile came out, the floor was leveled, and new tile went down in three rooms, with a stacked stone tile wall around the fireplace.",
+    "answer": "In Neosho, Missouri, Tim Schmit of Four State Custom Floors removed the existing tile floor, poured a self-leveling underlayment and installed new tile on the kitchen, bathroom and living room floors. He also tiled the fireplace wall and a raised hearth in stacked stone tile, finished with a metal edge trim.",
+    "facts_sub": "Everything that went into this house, start to finish.",
+    "details_sub": "The finished work, up close.",
+    "facts": [
+      ("Location", "Neosho, Missouri, in Newton County."),
+      ("Project", "New tile floors in three rooms and a tiled fireplace wall."),
+      ("Demo", "The existing tile floor was removed first."),
+      ("Dust control", "The work area was sealed with plastic and ZipWall, with HEPA vacuums and an air scrubber vented outside."),
+      ("Floor prep", "A self-leveling underlayment was poured to make the floor flat."),
+      ("Floors", "New rust and slate-look rectangular tile in the kitchen, bathroom and living room."),
+      ("Layout", "Rectangular tiles in a staggered pattern that carries from room to room."),
+      ("Fireplace wall", "New stacked stone tile in rust, blue and gray, floor to ceiling."),
+      ("Hearth", "A raised hearth faced in the same stacked stone, with floor tile on top and a metal edge trim."),
+    ],
+    "steps": [
+      ("Out with the old.", "The existing tile floor came out with the work area sealed off. Plastic and ZipWall closed the doorways, HEPA vacuums caught the dust at the source and an air scrubber vented outside, so the rest of the house stayed clean."),
+      ("A flat floor first.", "In the bathroom, a floor grinder took the old adhesive off the subfloor. Then a self-leveling underlayment was poured across the floors. It flows out flat, so the new tile sits level with no humps or dips."),
+      ("Tile in three rooms.", "New tile went down on the kitchen, bathroom and living room floors, laid in a staggered rectangular pattern that runs from room to room."),
+      ("The fireplace wall.", "The old stone came off the fireplace wall, down to the original brick. The wall and hearth were then covered in cement board and new stacked stone tile. The hearth is faced to match, topped with floor tile and finished with a metal edge."),
+    ],
+    "prep_h": "Before any new tile: the demo and prep.", "prep_accent": "demo and prep",
+    "prep_sub": "The part that's gone once the floor is done, and the reason it lasts.",
+    "prep": [
+      ("The old floor", "neosho-old-white-tile-floor-demo-old-stone-fireplace-wall", "Old white marble-look tile floor partly broken up, with the old stacked stone fireplace wall still in place and a HEPA air scrubber running", "50% 55%",
+       "The existing tile floor coming up, with the old stone still on the fireplace wall."),
+      ("Dust control", "neosho-hepa-air-scrubber-vented-outside-door", "Blue HEPA air scrubber with a yellow duct vented through a plastic-sealed door during tile demolition", "50% 45%",
+       "A HEPA air scrubber, vented outside through a plastic-sealed door, so the dust doesn't stay in the house."),
+      ("Demo", "neosho-tile-demo-hepa-vacuums-zipwall-plastic", "Old floor tile broken out and stacked beside HEPA vacuums, with a ZipWall bag and plastic sealing the doorway", "50% 50%",
+       "Old tile broken out and vacuumed up with HEPA vacuums, with the doorway sealed in plastic."),
+      ("Under the tile", "neosho-old-flagstone-under-tile-thinset", "Old flagstone floor exposed in the living room next to ridged thinset where the old tile was removed", "50% 50%",
+       "In the living room, an old flagstone floor was underneath the tile. Flagstone is uneven, so it has to be leveled before new tile goes on."),
+      ("Grinding the subfloor", "neosho-floor-grinder-vacuum-bathroom-subfloor", "Floor grinder hooked to a dust vacuum cleaning old adhesive off a plywood bathroom subfloor", "50% 50%",
+       "A floor grinder, hooked to a dust vacuum, took the old adhesive off the bathroom subfloor."),
+      ("Back to the brick", "neosho-fireplace-wall-brick-furring-strips", "Fireplace wall stripped to the original brick with wood furring strips fastened on, before cement board and new stone", "50% 45%",
+       "The fireplace wall down to the original brick, with wood strips fastened on as the first step toward the new stone."),
+    ],
+    "details": [
+      ("Stacked stone wall", "neosho-stacked-stone-tile-closeup", "Close view of stacked stone tile in rust, blue and gray on a fireplace wall", "50% 45%",
+       "Narrow pieces of stone tile in rust, blue and gray, stacked in rows. Each one has to be placed to keep the lines running level across the whole wall."),
+      ("Hearth edge", "neosho-hearth-stacked-stone-face-metal-trim", "Raised fireplace hearth faced in stacked stone with rust floor tile on top and a metal edge trim", "50% 40%",
+       "The hearth is faced in the same stone as the wall, topped with floor tile and finished with a metal edge."),
+      ("Room to room", "neosho-tile-floor-doorway-transition", "Rust-toned tile floor running through a doorway into the next room", "50% 50%",
+       "The tile carries through the doorways, so the floor reads as one surface from room to room."),
+      ("Rust and slate tones", "neosho-rust-slate-look-tile-floor-closeup", "Rust and slate-look rectangular floor tile with straight grout lines", "50% 60%",
+       "Rust, brown and slate tones in every tile, with narrow, straight grout lines."),
+      ("Tile through the house", "neosho-rust-slate-look-tile-floor-glass-block", "Rust and slate-look tile floor in a room with glass block windows and an open door", "50% 55%",
+       "The same floor continues into the next room, laid tight to the walls and door frames."),
+      ("The living room", "neosho-living-room-tile-floor-to-fireplace-wall", "Rust and slate-look tile floor running the length of a living room to a stacked stone fireplace wall", "50% 50%",
+       "Large rectangular tile running the length of the living room, from the entry to the fireplace."),
+    ],
+    "hero": ("neosho-stacked-stone-fireplace-wall-rust-tile-floor", "Fireplace wall in stacked stone tile with a raised stone hearth and a rust and slate-look tile floor in Neosho, MO", "50% 50%"),
+    "steps_img": ("neosho-self-leveled-living-room-floor-before-tile", "Smooth self-leveled floor in a living room before the new tile, with cement board and bags of thinset along the fireplace wall", "50% 55%"),
+    "faqs": [
+      ("How much does tile floor installation cost in Neosho, MO?", "Our tile floors run $10 to $25 per square foot, installed, with large format tile at the high end. You buy the tile, and the price includes setting materials. Removing old tile is about $4 per square foot. You get a written quote before any work starts."),
+      ("Do you install tile in Neosho, Missouri?", "Yes. Neosho is close to our home base in Noel, and we work across Newton County and the rest of the Four State area."),
+      ("What is self-leveler and why use it?", "Self-leveler is a cement-based underlayment that is poured onto the floor and flows out flat. It fixes low spots and uneven areas, so the new tile sits level and doesn't crack or rock. It's the fix for floors that aren't flat."),
+      ("Can you tile a fireplace wall?", "Yes. On this job we covered the whole fireplace wall and the hearth in stacked stone tile, and finished the hearth with a metal edge. Send us a photo of your fireplace and we'll look at it."),
+      ("How do you keep dust out of the rest of my house during tile removal?", "We seal the work area with plastic and ZipWall, run HEPA vacuums at the source and vent an air scrubber outside. On this job the doorways were closed off in plastic while the old floor came up."),
+      ("Can you remove my old tile floor?", "Yes. We remove old tile with the work area sealed off and dust control running. Removal usually takes 1 to 2 days per room, and removal-only jobs are available."),
+    ],
+    "cta_h": "Ready for new floors in Neosho?",
+    "cta_sub": "Send us a photo of your floors or your fireplace. We text or call back the same day, and the estimate is free.",
+  },
 ]
 
 def project_schema(pr, url):
@@ -991,6 +1064,33 @@ def page_project(pr):
           </a>''' for r in rel_slugs)
   h1 = e(pr["h1"]).replace(e(pr["h1_accent"]), '<span class="accent">' + e(pr["h1_accent"]) + '</span>', 1)
   share = f"{SITE}/assets/share-project-{pr['slug']}.jpg"
+  # Optional "prep" gallery between the steps and the details; later sections flip their background to keep alternating
+  prep_section, flip = "", ""
+  if pr.get("prep"):
+    flip = " band-soft"
+    cards = "\n".join(f'''          <article class="bento-card bento-third reveal">
+            {box("", t, t, (n, a, pos), p=p)}
+            <div class="bento-text"><h3 class="h3">{e(t)}.</h3><p>{e(d)}</p></div>
+          </article>''' for t, n, a, pos, d in pr["prep"])
+    ph = e(pr["prep_h"]).replace(e(pr["prep_accent"]), '<span class="accent">' + e(pr["prep_accent"]) + '</span>', 1)
+    prep_section = f'''    <!-- ===== Demo and prep ===== -->
+    <section class="section band-soft" aria-labelledby="prep-h">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2" id="prep-h">{ph}</h2>
+          <p class="subhead">{e(pr["prep_sub"])}</p>
+        </div>
+        <div class="grid">
+{cards}
+        </div>
+      </div>
+    </section>
+
+'''
+  b_det = "" if flip else " band-soft"
+  b_faq = " band-soft" if flip else ""
+  b_rel = "" if flip else " band-soft"
+  b_cta = " band-soft" if flip else ""
   return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -1086,8 +1186,8 @@ def page_project(pr):
       </div>
     </section>
 
-    <!-- ===== Details ===== -->
-    <section class="section band-soft" aria-labelledby="det-h">
+{prep_section}    <!-- ===== Details ===== -->
+    <section class="section{b_det}" aria-labelledby="det-h">
       <div class="container">
         <div class="section-head reveal">
           <h2 class="h2" id="det-h">The details up <span class="accent">close</span>.</h2>
@@ -1100,7 +1200,7 @@ def page_project(pr):
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="section" id="faq">
+    <section class="section{b_faq}" id="faq">
       <div class="container split split--top">
         <div class="faq-head reveal">
           <h2 class="h2 h2--split"><span class="accent">Questions</span>, answered.</h2>
@@ -1113,7 +1213,7 @@ def page_project(pr):
     </section>
 
     <!-- ===== Related services ===== -->
-    <section class="section band-soft" aria-labelledby="rel-h">
+    <section class="section{b_rel}" aria-labelledby="rel-h">
       <div class="container">
         <div class="section-head reveal">
           <h2 class="h2" id="rel-h">More for your <span class="accent">home</span>.</h2>
@@ -1125,7 +1225,7 @@ def page_project(pr):
     </section>
 
     <!-- ===== Final CTA ===== -->
-    <section class="section final-cta">
+    <section class="section{b_cta} final-cta">
       <div class="container">
         <div class="section-head reveal">
           <h2 class="h2">{e(pr["cta_h"])}</h2>

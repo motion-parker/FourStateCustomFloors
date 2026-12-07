@@ -17,6 +17,7 @@ PROJECTS = [
   ("projects/walk-in-shower-grove-ok", "Walk-in tile shower", "Grove, OK"),
   ("projects/tile-shower-and-bathroom-floor-joplin-mo", "Shower and bathroom floor", "Joplin, MO"),
   ("projects/three-bathrooms-rogers-ar", "Three tiled bathrooms", "Rogers, AR"),
+  ("projects/tile-floors-and-fireplace-neosho-mo", "Floors and fireplace", "Neosho, MO"),
 ]
 
 def _cur(slug, current):
